@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday to Someone Special! 💖</title>
+    <!-- Google Fonts for Aesthetic Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Music Floating Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Card Styling */
+        .card-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            max-width: 480px;
+            width: 90%;
+            z-index: 10;
+            border: 4px dashed #ff85a1;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        p {
+            color: #5c5457;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .gif-container img {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+        }
+
+        /* Buttons styling */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: relative;
+            height: 60px;
+            margin-top: 10px;
+        }
+
+        button.action-btn {
+            font-family: 'Fredoka One', cursive;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #a3a3a3;
+            color: white;
+            position: absolute;
+            left: 55%;
+        }
+
+        /* Hidden Utility */
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* Letter / Content Content CSS */
+        .wishes-content {
+            text-align: left;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff4d6d;
+        }
+
+        .wishes-content ul {
+            list-style: none;
+        }
+
+        .wishes-content li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #4a4a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Background Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 1.5rem;
+            color: rgba(255, 77, 109, 0.4);
+            animation: float Up 4s linear infinite;
+            z-index: 1;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cute BG Music (Replace with any direct audio URL if you want) -->
+    <button class="music-btn" id="musicBtn">🎵 Play Music</button>
+    <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <!-- STAGE 1: Ask Card -->
+    <div class="card-container" id="askCard">
+        <div class="gif-container">
+            <!-- Cute Milk Mocha Bear Gif -->
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Nnd3M2NXA0M29icm90bXN6M3A0bW90ZHJ6Y3g0eXJnZW90b3ZleSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c4s3g9fXU6O8U/giphy.gif" alt="Cute Request">
+        </div>
+        <h1>Excuse me! Can I ask you something? 🥺</h1>
+        <p>Will you please grant me the honor of celebrating your special day with you?</p>
+        
+        <div class="btn-group">
+            <button class="action-btn" id="yesBtn">YES, absolutely! 💕</button>
+            <button class="action-btn" id="noBtn">No way 🙈</button>
+        </div>
+    </div>
+
+    <!-- STAGE 2: Reveal & Content Card -->
+    <div class="card-container hidden" id="revealCard">
+        <div class="gif-container">
+            <!-- Super Happy Dance Gif -->
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Nnd3M2NXA0M29icm90bXN6M3A0bW90ZHJ6Y3g0eXJnZW90b3ZleSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/10g0Aefp7vXvQA/giphy.gif" alt="Happy Dance">
+        </div>
+        <h1>YAYYYYY! Happy Birthday! 🎉🥳</h1>
+        <p>You just made my day! Here is my little checklist for your special day:</p>
+        
+        <!-- Big Content Section -->
+        <div class="wishes-content">
+            <ul>
+                <li>🎂 <b>Step 1:</b> Eat an extra large slice of cake (No diet today!).</li>
+                <li>🎁 <b>Step 2:</b> Get ready to receive tons of love and awesome surprises.</li>
+                <li>✨ <b>Step 3:</b> Keep smiling because you deserve the absolute best world has to offer!</li>
+                <li>💖 <b>Note:</b> You are incredibly special, never forget that!</li>
+            </ul>
+        </div>
+
+        <p style="font-size: 0.9rem; font-style: italic; color: #ff4d6d;">May this year bring infinite smiles and success to you! ✨⭐</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askCard = document.getElementById('askCard');
+        const revealCard = document.getElementById('revealCard');
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // 1. Music Toggle Logic
+        let isPlaying = false;
+        musicBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                bgMusic.play().catch(e => console.log("Audio play blocked by browser. Click again!"));
+                musicBtn.innerText = "⏸️ Pause Music";
+                isPlaying = true;
+            } else {
+                bgMusic.pause();
+                musicBtn.innerText = "🎵 Play Music";
+                isPlaying = false;
+            }
+        });
+
+        // 2. Catch the "No" Button Logic (Super Smart Flight)
+        function moveNoButton() {
+            const padding = 30;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); });
+
+        // 3. "Yes" Button Click - Triggers Confetti & Changes Card
+        yesBtn.addEventListener('click', () => {
+            askCard.classList.add('hidden');
+            revealCard.classList.remove('hidden');
+            
+            // Continuous Pop Confetti Effect
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3b3', '#fff']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3b3', '#fff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+
+        // 4. Background Floating Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '✨', '🌸', '🎂'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // 3s to 5s
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 400); // Har 400ms me ek naya heart drop hoga
+    </script>
+</body>
+</html>
